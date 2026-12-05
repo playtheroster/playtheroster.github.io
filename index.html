@@ -5990,8 +5990,16 @@ If you want to offset all timestamps of a track such that the first one is zero,
     code = String(code || '').toUpperCase().replace(/[^A-Z]/g, '');
     if (code.length !== CODE_LEN) { setMsg('Enter the 5-letter room code.', true); $('room-code').focus(); return; }
     var db = S.env.db;
+    setMsg('Joining room ' + code + '…');
     try {
       var snap = await db.doc('rooms/' + code).get();
+      /* The room is a retained relay message that can arrive a moment after we connect, so a first miss isn't final —
+         keep checking for a few seconds before telling them the room isn't there. */
+      for (var tries = 0; !snap.exists && tries < 4; tries++) {
+        await new Promise(function (r) { setTimeout(r, 1200); });
+        if (S.game) return;
+        snap = await db.doc('rooms/' + code).get();
+      }
       if (!snap.exists) { setMsg('No room with code ' + code + '. Check the code with your host' + (S.env.web ? '. If it’s right, make sure their page is open on the room screen, then try again.' : '.'), true); return; }
       var room = snap.data();
       if (Array.isArray(room.kicked) && room.kicked.indexOf(S.env.uid) >= 0) { setMsg('The host removed you from room ' + code + ', so you can’t rejoin it.', true); return; }
