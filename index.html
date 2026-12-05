@@ -1500,6 +1500,15 @@ button.bsub[aria-pressed="true"] { box-shadow: 0 0 0 3px #000000, 0 3px 0 rgba(0
                 </div>
                 <p class="note" id="lobby-time-note"></p>
               </div>
+              <div class="lobby-list" id="lobby-day-block" hidden="">
+                <span class="mono label" id="day-room-label">Which day’s topic</span>
+                <div class="row">
+                  <button class="btn small" type="button" id="day-today-btn" data-act="replay-today">Today’s topic</button>
+                  <input class="field" id="replay-day" type="date" aria-label="Play a past day’s topic">
+                  <button class="btn small" type="button" data-act="replay-go">Set day</button>
+                </div>
+                <p class="note" id="lobby-day-note">Pick a past day to replay its topic with everyone here — no one has to rejoin.</p>
+              </div>
               <div class="mm-box" id="mm-box" hidden="" aria-live="polite"></div>
               <div class="actions">
                 <button class="btn primary" type="button" id="start-btn" data-act="start">Start draft</button>
@@ -4267,6 +4276,16 @@ F("college-football-qbs","College Football QBs","college QB","Who makes the ulti
     document.querySelectorAll('#lobby-ai-seg .seg-btn').forEach(function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-level') === (S.ui.aiLevel || 'medium'))); });
     $('add-ai-btn').disabled = full;
     $('lobby-ai-note').textContent = full ? 'The room is full (' + MAX_PLAYERS + ' players).' : 'AI players draft on their own, at the skill level you pick. Their picks are run from your device, so keep this page open.' + (nbot ? ' (' + nbot + ' in the room.)' : '');
+    var dayBlock = $('lobby-day-block');
+    if (dayBlock) {
+      dayBlock.hidden = !canKick;
+      if (canKick) {
+        var di = $('replay-day'), today = dateKey(new Date());
+        if (di) { di.min = ARCHIVE_START; di.max = today; if (!di.value || di.value > today || di.value < ARCHIVE_START) di.value = g.dateKey && g.dateKey <= today ? g.dateKey : today; }
+        $('day-today-btn').disabled = !g.past && g.dateKey === today;
+        $('lobby-day-note').textContent = g.past ? 'Playing the ' + fmtDay(g.dateKey, true) + ' topic. Pick another past day or go back to today — everyone stays in the room.' : 'Pick a past day to replay its topic with everyone here — no one has to rejoin.';
+      }
+    }
     $('start-note').textContent = ps.length < MIN_PLAYERS ? 'You need at least ' + MIN_PLAYERS + ' players to start.' : '';
   }
 
@@ -6104,6 +6123,36 @@ If you want to offset all timestamps of a track such that the first one is zero,
     render(); window.scrollTo(0, 0);
     setMsg('The host removed you from room ' + code + '.', true);
   }
+  /* Replay in the SAME room: the host clears the picks/results and drops the room back to its lobby, keeping every
+     player in place. Everyone's client follows the room doc, so no one has to rejoin. Optionally switches the day. */
+  async function roomReset(spec) {
+    var g = S.game;
+    if (!g || g.mode !== 'shared' || g.hostId !== S.me) return false;
+    var db = S.env.db, code = g.code, upd = { status: 'lobby', order: [], startedAt: 0 };
+    if (spec && TOPICS[spec.topicId]) { upd.topicId = spec.topicId; upd.subs = spec.subs.slice(); upd.dateKey = spec.dateKey; upd.past = !!spec.past; }
+    try {
+      var jobs = (g.picks || []).map(function (p) { return db.doc('rooms/' + code + '/picks/p' + String(p.n).padStart(3, '0')).delete().catch(function () {}); });
+      jobs.push(db.doc('rooms/' + code + '/meta/results').delete().catch(function () {}));
+      await Promise.all(jobs);
+      await db.doc('rooms/' + code).update(upd);
+      S.autoDone = {}; S.scoreWaitSince = 0; S.waitShown = false; S.scoring = { state: 'idle', msg: '', forGame: '' };
+      g.results = null; g.picks = []; S.ui.sub = null; S.ui.chosen = null; S.ui.turnN = -1;
+      afterChange(); window.scrollTo(0, 0);
+      return true;
+    } catch (e) { setMsg('Couldn’t set up the next round. Try again.', true); return false; }
+  }
+  async function roomRelobby() {
+    if (await roomReset(null)) setMsg('New round — everyone’s still here. Pick a day if you like, then tap Start.');
+  }
+  async function roomReplayDay(day) {
+    var g = S.game; if (!g || g.hostId !== S.me) return;
+    var today = dateKey(new Date());
+    if (!/^\d{4}-\d\d-\d\d$/.test(day || '') || day < ARCHIVE_START || day > today) { setMsg('Pick a day between ' + fmtDay(ARCHIVE_START) + ' and today.', true); return; }
+    var sp = dailySpec(day);
+    if (!sp || !TOPICS[sp.topicId]) { setMsg('No topic for that day.', true); return; }
+    if (await roomReset({ topicId: sp.topicId, subs: sp.subs.slice(), dateKey: day, past: day < today }))
+      setMsg((day < today ? 'Next round: the ' + fmtDay(day, true) + ' topic. ' : 'Back to today’s topic. ') + 'Everyone’s still here — tap Start.');
+  }
   async function startDraft() {
     var g = S.game; if (!g || g.mode !== 'shared') return;
     var ps = sortedPlayers(g).slice(0, MAX_PLAYERS);
@@ -7928,9 +7977,13 @@ If you want to offset all timestamps of a track such that the first one is zero,
     else if (act === 'quick') { var qg = S.game; if (qg) applyResults(qg, gameId(qg), builtinResults(qg), ''); }
     else if (act === 'save') saveResult();
     else if (act === 'again') {
-      if (S.lastSettings && S.lastSettings.mode === 'local') playOffline(S.lastSettings.count, S.lastSettings.practice, S.lastSettings.day);
+      var ag = S.game;
+      if (ag && ag.mode === 'shared' && ag.hostId === S.me) roomRelobby();
+      else if (S.lastSettings && S.lastSettings.mode === 'local') playOffline(S.lastSettings.count, S.lastSettings.practice, S.lastSettings.day);
       else leaveGame(false);
     }
+    else if (act === 'replay-today') roomReplayDay(dateKey(new Date()));
+    else if (act === 'replay-go') { var di = $('replay-day'); if (di && di.value) roomReplayDay(di.value); else setMsg('Pick a date first.', true); }
     else if (act === 'account') openAccount();
     else if (act === 'past-day') { S.ui.pastDay = t.getAttribute('data-day'); renderPast(); var pd = $('past-detail'); if (pd && window.innerWidth < 900) pd.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
     else if (act === 'past-month') { S.ui.pastMonth = t.getAttribute('data-month'); renderPast(); }
@@ -7983,6 +8036,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
   document.addEventListener('change', function (ev) {
     var k = ev.target && ev.target.getAttribute ? ev.target.getAttribute('data-org-topic') : null;
     if (k) orgSetTopic(k, ev.target.value);
+    if (ev.target && ev.target.id === 'replay-day') { roomReplayDay(ev.target.value); return; }
     if (ev.target && ev.target.id === 'stats-nome') { store('roster.nostats', ev.target.checked ? '1' : '0'); renderStats(); return; }
     if (ev.target && ev.target.id === 'league-search') { clearTimeout(S.lgSearchT); var qv = ev.target.value; S.lgSearchT = setTimeout(function () { leagueSearch(qv); }, 300); }
     var fk = ev.target && ev.target.getAttribute ? ev.target.getAttribute('data-org-ftopic') : null;
