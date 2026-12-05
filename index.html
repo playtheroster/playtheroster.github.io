@@ -1504,9 +1504,9 @@ button.bsub[aria-pressed="true"] { box-shadow: 0 0 0 3px #000000, 0 3px 0 rgba(0
                 <span class="mono label" id="day-room-label">Which day’s topic</span>
                 <div class="row">
                   <button class="btn small" type="button" id="day-today-btn" data-act="replay-today">Today’s topic</button>
-                  <input class="field" id="replay-day" type="date" aria-label="Play a past day’s topic">
-                  <button class="btn small" type="button" data-act="replay-go">Set day</button>
+                  <button class="btn small" type="button" id="day-pick-btn" data-act="day-cal-toggle" aria-expanded="false">Pick a past day 📅</button>
                 </div>
+                <div id="lobby-cal" hidden=""></div>
                 <p class="note" id="lobby-day-note">Pick a past day to replay its topic with everyone here — no one has to rejoin.</p>
               </div>
               <div class="mm-box" id="mm-box" hidden="" aria-live="polite"></div>
@@ -4239,6 +4239,30 @@ F("backup-qbs","Backup QBs","backup QB","Who makes the ultimate backup QB room?"
     return Object.keys(g.players).map(function (id) { return { id: id, name: g.players[id].name, joinedAt: g.players[id].joinedAt || 0, bot: g.players[id].bot, level: g.players[id].level }; })
       .sort(function (a, b) { return (a.joinedAt - b.joinedAt) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
   }
+  /* The host's day picker reuses the Past Days calendar: every day shows its topic, so you can browse
+     the schedule and tap a day to replay it with everyone in the room. */
+  function lobbyCalHTML(g) {
+    var today = dateKey(new Date());
+    var sel = g.dateKey && g.dateKey >= ARCHIVE_START && g.dateKey <= today ? g.dateKey : today;
+    var month = S.ui.lobbyMonth || sel.slice(0, 7), minM = ARCHIVE_START.slice(0, 7), maxM = today.slice(0, 7);
+    if (month < minM) month = minM; if (month > maxM) month = maxM; S.ui.lobbyMonth = month;
+    var y = +month.slice(0, 4), m = +month.slice(5, 7), first = new Date(y, m - 1, 1), ndays = new Date(y, m, 0).getDate();
+    var prevM = dateKey(new Date(y, m - 2, 1)).slice(0, 7), nextM = dateKey(new Date(y, m, 1)).slice(0, 7);
+    var cells = '';
+    ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(function (w) { cells += '<span class="cal-dow" aria-hidden="true">' + w.slice(0, window.innerWidth < 560 ? 1 : 3) + '</span>'; });
+    for (var b = 0; b < first.getDay(); b++) cells += '<span class="cal-blank"></span>';
+    for (var d = 1; d <= ndays; d++) {
+      var key = dateKey(new Date(y, m - 1, d)), off = key < ARCHIVE_START, fut = key > today, isT = key === today;
+      var nm = !off && !fut ? TOPICS[dailySpec(key).topicId].name : '';
+      cells += '<button type="button" class="cal-day' + (isT ? ' today' : '') + '" data-act="lobby-day" data-day="' + key + '"' + (off || fut ? ' disabled' : '') + ' aria-pressed="' + (key === sel) + '" aria-label="' + esc(fmtDay(key, true) + (nm ? ': ' + nm : fut ? ': not yet' : '')) + '">' +
+        '<span class="n">' + d + '</span>' + (isT ? '<span class="t">Today</span>' : nm ? '<span class="t">' + esc(nm) + '</span>' : fut ? '<span class="t">🔒</span>' : '') + '</button>';
+    }
+    var selName = TOPICS[dailySpec(sel).topicId].name;
+    return '<div class="cal lobby-cal"><div class="cal-head"><button class="btn small ghost" type="button" data-act="lobby-month" data-month="' + prevM + '"' + (month <= minM ? ' disabled' : '') + ' aria-label="Previous month">←</button><strong>' +
+      first.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) + '</strong><button class="btn small ghost" type="button" data-act="lobby-month" data-month="' + nextM + '"' + (month >= maxM ? ' disabled' : '') + ' aria-label="Next month">→</button></div>' +
+      '<div class="cal-grid">' + cells + '</div>' +
+      '<p class="note cal-pick-note">Tap a day to set it for the room. <strong>' + esc(sel === today ? 'Today' : fmtDay(sel, true)) + '</strong> · ' + esc(selName) + '</p></div>';
+  }
   function renderLobby() {
     var g = S.game, ps = sortedPlayers(g), t = TOPICS[g.topicId];
     lgCheckRoom(g); renderLeagueBadge();
@@ -4281,10 +4305,12 @@ F("backup-qbs","Backup QBs","backup QB","Who makes the ultimate backup QB room?"
     if (dayBlock) {
       dayBlock.hidden = !canKick;
       if (canKick) {
-        var di = $('replay-day'), today = dateKey(new Date());
-        if (di) { di.min = ARCHIVE_START; di.max = today; if (!di.value || di.value > today || di.value < ARCHIVE_START) di.value = g.dateKey && g.dateKey <= today ? g.dateKey : today; }
+        var today = dateKey(new Date());
         $('day-today-btn').disabled = !g.past && g.dateKey === today;
-        $('lobby-day-note').textContent = g.past ? 'Playing the ' + fmtDay(g.dateKey, true) + ' topic. Pick another past day or go back to today — everyone stays in the room.' : 'Pick a past day to replay its topic with everyone here — no one has to rejoin.';
+        var calEl = $('lobby-cal'), pickBtn = $('day-pick-btn'), open = !!S.ui.lobbyCalOpen;
+        if (calEl) { calEl.hidden = !open; calEl.innerHTML = open ? lobbyCalHTML(g) : ''; }
+        if (pickBtn) { pickBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); pickBtn.textContent = open ? 'Hide calendar' : 'Pick a past day 📅'; }
+        $('lobby-day-note').textContent = g.past ? 'Playing the ' + fmtDay(g.dateKey, true) + ' topic. Pick another day above or go back to today — everyone stays in the room.' : 'Browse the calendar to see each day’s topic, then tap a day to replay it with everyone here — no one has to rejoin.';
       }
     }
     $('start-note').textContent = ps.length < MIN_PLAYERS ? 'You need at least ' + MIN_PLAYERS + ' players to start.' : '';
@@ -7991,8 +8017,14 @@ If you want to offset all timestamps of a track such that the first one is zero,
       else if (S.lastSettings && S.lastSettings.mode === 'local') playOffline(S.lastSettings.count, S.lastSettings.practice, S.lastSettings.day);
       else leaveGame(false);
     }
-    else if (act === 'replay-today') roomReplayDay(dateKey(new Date()));
-    else if (act === 'replay-go') { var di = $('replay-day'); if (di && di.value) roomReplayDay(di.value); else setMsg('Pick a date first.', true); }
+    else if (act === 'replay-today') { S.ui.lobbyCalOpen = false; roomReplayDay(dateKey(new Date())); }
+    else if (act === 'day-cal-toggle') {
+      S.ui.lobbyCalOpen = !S.ui.lobbyCalOpen;
+      if (S.ui.lobbyCalOpen) { var gg = S.game, tdy = dateKey(new Date()); S.ui.lobbyMonth = (gg && gg.dateKey && gg.dateKey <= tdy ? gg.dateKey : tdy).slice(0, 7); }
+      renderLobby();
+    }
+    else if (act === 'lobby-month') { S.ui.lobbyMonth = t.getAttribute('data-month'); renderLobby(); }
+    else if (act === 'lobby-day') { var ld = t.getAttribute('data-day'); if (ld) roomReplayDay(ld); }
     else if (act === 'account') openAccount();
     else if (act === 'past-day') { S.ui.pastDay = t.getAttribute('data-day'); renderPast(); var pd = $('past-detail'); if (pd && window.innerWidth < 900) pd.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
     else if (act === 'past-month') { S.ui.pastMonth = t.getAttribute('data-month'); renderPast(); }
