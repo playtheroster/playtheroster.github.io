@@ -1,7 +1,7 @@
 {
  "version": 1,
  "from": "2026-10-15",
- "updatedAt": 1796662553196,
+ "updatedAt": 1796662591829,
  "days": {
   "2026-10-15": {
    "topicId": "fast-food",
@@ -471,6 +471,16 @@
     "Power couple",
     "Staying power",
     "Chemistry"
+   ]
+  },
+  "2026-12-16": {
+   "topicId": "2000s-tv-shows",
+   "subs": [
+    "Seasons",
+    "Rewatchability",
+    "Legacy",
+    "Emmys",
+    "Ratings"
    ]
   }
  },
