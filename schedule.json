@@ -1,7 +1,7 @@
 {
  "version": 1,
  "from": "2026-10-15",
- "updatedAt": 1795479272262,
+ "updatedAt": 1796662474381,
  "days": {
   "2026-10-15": {
    "topicId": "fast-food",
@@ -411,6 +411,16 @@
     "Control",
     "Velocity",
     "Strikeouts"
+   ]
+  },
+  "2026-12-07": {
+   "topicId": "backup-qbs",
+   "subs": [
+    "Passing yards",
+    "Total career earnings",
+    "Fame",
+    "Games started",
+    "Teams played for"
    ]
   }
  },
