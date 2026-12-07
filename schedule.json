@@ -1,7 +1,7 @@
 {
  "version": 1,
  "from": "2026-10-15",
- "updatedAt": 1796662474381,
+ "updatedAt": 1796662521346,
  "days": {
   "2026-10-15": {
    "topicId": "fast-food",
@@ -414,13 +414,43 @@
    ]
   },
   "2026-12-07": {
+   "topicId": "asian-countries",
+   "subs": [
+    "Population",
+    "Food scene",
+    "Economy",
+    "Biggest",
+    "Tourism"
+   ]
+  },
+  "2026-12-08": {
    "topicId": "backup-qbs",
    "subs": [
-    "Passing yards",
     "Total career earnings",
+    "Teams played for",
     "Fame",
-    "Games started",
-    "Teams played for"
+    "Passing yards",
+    "Games started"
+   ]
+  },
+  "2026-12-09": {
+   "topicId": "movie-franchises",
+   "subs": [
+    "Longevity",
+    "Fan base",
+    "Action",
+    "Consistency",
+    "Box office"
+   ]
+  },
+  "2026-12-11": {
+   "topicId": "us-states",
+   "subs": [
+    "Cost of living",
+    "Cities",
+    "Weather",
+    "Food",
+    "Nature"
    ]
   }
  },
