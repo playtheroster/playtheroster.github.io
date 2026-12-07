@@ -1,7 +1,7 @@
 {
  "version": 1,
  "from": "2026-10-15",
- "updatedAt": 1796662521346,
+ "updatedAt": 1796662536312,
  "days": {
   "2026-10-15": {
    "topicId": "fast-food",
@@ -451,6 +451,16 @@
     "Weather",
     "Food",
     "Nature"
+   ]
+  },
+  "2026-12-12": {
+   "topicId": "richest-people",
+   "subs": [
+    "Oldest",
+    "Most given to charity",
+    "Most employees",
+    "Youngest to $1 billion",
+    "Highest net worth"
    ]
   }
  },
