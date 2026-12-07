@@ -1,7 +1,7 @@
 {
  "version": 1,
  "from": "2026-10-15",
- "updatedAt": 1796662536312,
+ "updatedAt": 1796662553196,
  "days": {
   "2026-10-15": {
    "topicId": "fast-food",
@@ -461,6 +461,16 @@
     "Most employees",
     "Youngest to $1 billion",
     "Highest net worth"
+   ]
+  },
+  "2026-12-13": {
+   "topicId": "celebrity-couples",
+   "subs": [
+    "Fan favorite",
+    "Iconic",
+    "Power couple",
+    "Staying power",
+    "Chemistry"
    ]
   }
  },
