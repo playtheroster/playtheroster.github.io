@@ -1,7 +1,7 @@
 {
  "version": 1,
  "from": "2026-10-15",
- "updatedAt": 1796662591829,
+ "updatedAt": 1797219197256,
  "days": {
   "2026-10-15": {
    "topicId": "fast-food",
@@ -464,13 +464,13 @@
    ]
   },
   "2026-12-13": {
-   "topicId": "celebrity-couples",
+   "topicId": "90s-movies",
    "subs": [
-    "Fan favorite",
-    "Iconic",
-    "Power couple",
-    "Staying power",
-    "Chemistry"
+    "Rewatchability",
+    "Legacy",
+    "Quotability",
+    "Box office",
+    "Story"
    ]
   },
   "2026-12-16": {
