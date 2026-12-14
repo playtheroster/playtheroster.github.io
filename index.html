@@ -948,10 +948,11 @@ button.bsub[aria-pressed="true"] { box-shadow: 0 0 0 3px #000000, 0 3px 0 rgba(0
 @media (max-width: 400px) { .nav .wordmark { font-size: 1.2rem; gap: 6px; } .nav { gap: 8px; } }
 
 /* ---------- Game Day Red: red band up top, white topic card, black subtopic chips with gold numbers ---------- */
-.band { position: relative; overflow: hidden; background-color: var(--pop); background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0 2px, transparent 2px); background-size: 128px 100%; background-position: calc(50% + 63px) 0; color: #ffffff; }
+.band { position: relative; overflow: hidden; background-color: var(--pop); color: #ffffff; }
 /* Midfield logo: a very faint jersey on the 50-yard line (the yard line through the middle of the band). */
 .band::before { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Cpath d=%22M72 36 L46 46 L22 74 L42 96 L58 86 L58 168 L142 168 L142 86 L158 96 L178 74 L154 46 L128 36 Q100 62 72 36 Z%22 fill=%22%23ffb612%22 stroke=%22%23000000%22 stroke-width=%226%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M78 40 Q100 60 122 40%22 fill=%22none%22 stroke=%22%23000000%22 stroke-width=%227%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M30 78 L44 92 M170 78 L156 92%22 stroke=%22%23000000%22 stroke-width=%227%22 stroke-linecap=%22round%22/%3E%3Ctext x=%22100%22 y=%22146%22 text-anchor=%22middle%22 font-family=%22Arial Black, Arial, sans-serif%22 font-weight=%22900%22 font-size=%2260%22 fill=%22%23000000%22%3E01%3C/text%3E%3C/svg%3E") 50% 34% / auto 40% no-repeat; opacity: 0.055; pointer-events: none; }
 .band > * { position: relative; }
+.band::after { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20460%22%3E%3Crect%20x%3D%22100%22%20y%3D%2240%22%20width%3D%221000%22%20height%3D%22380%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20opacity%3D%220.5%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%2240%22%20x2%3D%22200%22%20y2%3D%22420%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.50%22%2F%3E%3Cline%20x1%3D%22300%22%20y1%3D%2240%22%20x2%3D%22300%22%20y2%3D%22420%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.50%22%2F%3E%3Cline%20x1%3D%22400%22%20y1%3D%2240%22%20x2%3D%22400%22%20y2%3D%22420%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.50%22%2F%3E%3Cline%20x1%3D%22500%22%20y1%3D%2240%22%20x2%3D%22500%22%20y2%3D%22420%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.50%22%2F%3E%3Cline%20x1%3D%22600%22%20y1%3D%2240%22%20x2%3D%22600%22%20y2%3D%22420%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20opacity%3D%220.70%22%2F%3E%3Cline%20x1%3D%22700%22%20y1%3D%2240%22%20x2%3D%22700%22%20y2%3D%22420%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.50%22%2F%3E%3Cline%20x1%3D%22800%22%20y1%3D%2240%22%20x2%3D%22800%22%20y2%3D%22420%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.50%22%2F%3E%3Cline%20x1%3D%22900%22%20y1%3D%2240%22%20x2%3D%22900%22%20y2%3D%22420%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.50%22%2F%3E%3Cline%20x1%3D%221000%22%20y1%3D%2240%22%20x2%3D%221000%22%20y2%3D%22420%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.50%22%2F%3E%3Cline%20x1%3D%22100%22%20y1%3D%2240%22%20x2%3D%22100%22%20y2%3D%22420%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20opacity%3D%220.6%22%2F%3E%3Cline%20x1%3D%221100%22%20y1%3D%2240%22%20x2%3D%221100%22%20y2%3D%22420%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20opacity%3D%220.6%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22158%22%20x2%3D%22120%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22140%22%20y1%3D%22158%22%20x2%3D%22140%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22160%22%20y1%3D%22158%22%20x2%3D%22160%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22180%22%20y1%3D%22158%22%20x2%3D%22180%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%22158%22%20x2%3D%22200%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22220%22%20y1%3D%22158%22%20x2%3D%22220%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22240%22%20y1%3D%22158%22%20x2%3D%22240%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22260%22%20y1%3D%22158%22%20x2%3D%22260%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22280%22%20y1%3D%22158%22%20x2%3D%22280%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22300%22%20y1%3D%22158%22%20x2%3D%22300%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22320%22%20y1%3D%22158%22%20x2%3D%22320%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22340%22%20y1%3D%22158%22%20x2%3D%22340%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22360%22%20y1%3D%22158%22%20x2%3D%22360%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22380%22%20y1%3D%22158%22%20x2%3D%22380%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22400%22%20y1%3D%22158%22%20x2%3D%22400%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22420%22%20y1%3D%22158%22%20x2%3D%22420%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22440%22%20y1%3D%22158%22%20x2%3D%22440%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22460%22%20y1%3D%22158%22%20x2%3D%22460%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22480%22%20y1%3D%22158%22%20x2%3D%22480%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22500%22%20y1%3D%22158%22%20x2%3D%22500%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22520%22%20y1%3D%22158%22%20x2%3D%22520%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22540%22%20y1%3D%22158%22%20x2%3D%22540%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22560%22%20y1%3D%22158%22%20x2%3D%22560%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22580%22%20y1%3D%22158%22%20x2%3D%22580%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22600%22%20y1%3D%22158%22%20x2%3D%22600%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22620%22%20y1%3D%22158%22%20x2%3D%22620%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22640%22%20y1%3D%22158%22%20x2%3D%22640%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22660%22%20y1%3D%22158%22%20x2%3D%22660%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22680%22%20y1%3D%22158%22%20x2%3D%22680%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22700%22%20y1%3D%22158%22%20x2%3D%22700%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22720%22%20y1%3D%22158%22%20x2%3D%22720%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22740%22%20y1%3D%22158%22%20x2%3D%22740%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22158%22%20x2%3D%22760%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22780%22%20y1%3D%22158%22%20x2%3D%22780%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22800%22%20y1%3D%22158%22%20x2%3D%22800%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22820%22%20y1%3D%22158%22%20x2%3D%22820%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22840%22%20y1%3D%22158%22%20x2%3D%22840%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22860%22%20y1%3D%22158%22%20x2%3D%22860%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22880%22%20y1%3D%22158%22%20x2%3D%22880%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22900%22%20y1%3D%22158%22%20x2%3D%22900%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22920%22%20y1%3D%22158%22%20x2%3D%22920%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22940%22%20y1%3D%22158%22%20x2%3D%22940%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22960%22%20y1%3D%22158%22%20x2%3D%22960%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22980%22%20y1%3D%22158%22%20x2%3D%22980%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%221000%22%20y1%3D%22158%22%20x2%3D%221000%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%221020%22%20y1%3D%22158%22%20x2%3D%221020%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%221040%22%20y1%3D%22158%22%20x2%3D%221040%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%221060%22%20y1%3D%22158%22%20x2%3D%221060%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%221080%22%20y1%3D%22158%22%20x2%3D%221080%22%20y2%3D%22172%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22288%22%20x2%3D%22120%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22140%22%20y1%3D%22288%22%20x2%3D%22140%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22160%22%20y1%3D%22288%22%20x2%3D%22160%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22180%22%20y1%3D%22288%22%20x2%3D%22180%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%22288%22%20x2%3D%22200%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22220%22%20y1%3D%22288%22%20x2%3D%22220%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22240%22%20y1%3D%22288%22%20x2%3D%22240%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22260%22%20y1%3D%22288%22%20x2%3D%22260%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22280%22%20y1%3D%22288%22%20x2%3D%22280%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22300%22%20y1%3D%22288%22%20x2%3D%22300%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22320%22%20y1%3D%22288%22%20x2%3D%22320%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22340%22%20y1%3D%22288%22%20x2%3D%22340%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22360%22%20y1%3D%22288%22%20x2%3D%22360%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22380%22%20y1%3D%22288%22%20x2%3D%22380%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22400%22%20y1%3D%22288%22%20x2%3D%22400%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22420%22%20y1%3D%22288%22%20x2%3D%22420%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22440%22%20y1%3D%22288%22%20x2%3D%22440%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22460%22%20y1%3D%22288%22%20x2%3D%22460%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22480%22%20y1%3D%22288%22%20x2%3D%22480%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22500%22%20y1%3D%22288%22%20x2%3D%22500%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22520%22%20y1%3D%22288%22%20x2%3D%22520%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22540%22%20y1%3D%22288%22%20x2%3D%22540%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22560%22%20y1%3D%22288%22%20x2%3D%22560%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22580%22%20y1%3D%22288%22%20x2%3D%22580%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22600%22%20y1%3D%22288%22%20x2%3D%22600%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22620%22%20y1%3D%22288%22%20x2%3D%22620%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22640%22%20y1%3D%22288%22%20x2%3D%22640%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22660%22%20y1%3D%22288%22%20x2%3D%22660%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22680%22%20y1%3D%22288%22%20x2%3D%22680%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22700%22%20y1%3D%22288%22%20x2%3D%22700%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22720%22%20y1%3D%22288%22%20x2%3D%22720%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22740%22%20y1%3D%22288%22%20x2%3D%22740%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22760%22%20y1%3D%22288%22%20x2%3D%22760%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22780%22%20y1%3D%22288%22%20x2%3D%22780%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22800%22%20y1%3D%22288%22%20x2%3D%22800%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22820%22%20y1%3D%22288%22%20x2%3D%22820%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22840%22%20y1%3D%22288%22%20x2%3D%22840%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22860%22%20y1%3D%22288%22%20x2%3D%22860%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22880%22%20y1%3D%22288%22%20x2%3D%22880%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22900%22%20y1%3D%22288%22%20x2%3D%22900%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22920%22%20y1%3D%22288%22%20x2%3D%22920%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22940%22%20y1%3D%22288%22%20x2%3D%22940%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22960%22%20y1%3D%22288%22%20x2%3D%22960%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%22980%22%20y1%3D%22288%22%20x2%3D%22980%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%221000%22%20y1%3D%22288%22%20x2%3D%221000%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%221020%22%20y1%3D%22288%22%20x2%3D%221020%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%221040%22%20y1%3D%22288%22%20x2%3D%221040%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%221060%22%20y1%3D%22288%22%20x2%3D%221060%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Cline%20x1%3D%221080%22%20y1%3D%22288%22%20x2%3D%221080%22%20y2%3D%22302%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20opacity%3D%220.4%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22150%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Narrow%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%3E10%3C%2Ftext%3E%3Ctext%20x%3D%22200%22%20y%3D%22360%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Narrow%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%3E10%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22150%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Narrow%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%3E20%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%22360%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Narrow%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%3E20%3C%2Ftext%3E%3Ctext%20x%3D%22400%22%20y%3D%22150%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Narrow%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%3E30%3C%2Ftext%3E%3Ctext%20x%3D%22400%22%20y%3D%22360%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Narrow%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%3E30%3C%2Ftext%3E%3Ctext%20x%3D%22500%22%20y%3D%22150%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Narrow%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%3E40%3C%2Ftext%3E%3Ctext%20x%3D%22500%22%20y%3D%22360%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Narrow%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%3E40%3C%2Ftext%3E%3Ctext%20x%3D%22600%22%20y%3D%22150%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Narrow%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%3E50%3C%2Ftext%3E%3Ctext%20x%3D%22600%22%20y%3D%22360%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Narrow%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%3E50%3C%2Ftext%3E%3Ctext%20x%3D%22700%22%20y%3D%22150%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Narrow%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%3E40%3C%2Ftext%3E%3Ctext%20x%3D%22700%22%20y%3D%22360%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Narrow%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%3E40%3C%2Ftext%3E%3Ctext%20x%3D%22800%22%20y%3D%22150%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Narrow%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%3E30%3C%2Ftext%3E%3Ctext%20x%3D%22800%22%20y%3D%22360%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Narrow%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%3E30%3C%2Ftext%3E%3Ctext%20x%3D%22900%22%20y%3D%22150%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Narrow%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%3E20%3C%2Ftext%3E%3Ctext%20x%3D%22900%22%20y%3D%22360%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Narrow%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%3E20%3C%2Ftext%3E%3Ctext%20x%3D%221000%22%20y%3D%22150%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Narrow%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%3E10%3C%2Ftext%3E%3Ctext%20x%3D%221000%22%20y%3D%22360%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Narrow%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2276%22%20fill%3D%22%23fff%22%20opacity%3D%220.6%22%3E10%3C%2Ftext%3E%3Ctext%20x%3D%2255%22%20y%3D%22230%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-90%2055%20230%29%22%20font-family%3D%22Arial%20Black%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2258%22%20letter-spacing%3D%224%22%20fill%3D%22%23fff%22%20opacity%3D%220.65%22%3ETHE%20ROSTER%3C%2Ftext%3E%3Ctext%20x%3D%221145%22%20y%3D%22230%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%2890%201145%20230%29%22%20font-family%3D%22Arial%20Black%2C%20Arial%2C%20sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2258%22%20letter-spacing%3D%224%22%20fill%3D%22%23fff%22%20opacity%3D%220.65%22%3EDAILY%20DRAFT%3C%2Ftext%3E%3C%2Fsvg%3E") center / 100% auto no-repeat; opacity: 0.13; pointer-events: none; }
 .hero { position: relative; z-index: 1; }
 .band .nav { border-bottom: 0; }
 .band .wordmark { color: #ffffff; }
@@ -1335,13 +1336,6 @@ button.bsub[aria-pressed="true"] { box-shadow: 0 0 0 3px #000000, 0 3px 0 rgba(0
         <!-- MODES -->
         <div id="scr-modes">
           <div class="setup">
-            <div class="namebar">
-              <div>
-                <label class="mono label" for="player-name">Your name</label>
-                <input class="field" id="player-name" type="text" maxlength="20" autocomplete="nickname" placeholder="What should other players call you?">
-              </div>
-              <span class="pill soft mono">No account needed</span>
-            </div>
             <div class="invite-box" id="invite-box" hidden="">
               <span class="mono">You’re invited</span>
               <h3>Join room <span class="inv-code" id="inv-code"></span></h3>
@@ -1358,28 +1352,38 @@ button.bsub[aria-pressed="true"] { box-shadow: 0 0 0 3px #000000, 0 3px 0 rgba(0
                 <h3>Online game</h3>
                 <p>Play live against people on their own devices, 2–8 players.</p>
                 <p class="note" id="room-league-note" hidden=""></p>
-                <div class="online-opt">
-                  <span class="mono">1 · Create a room</span>
-                  <span class="mono label" id="privacy-label">Who can join?</span>
-                  <div class="seg two" role="radiogroup" aria-labelledby="privacy-label" data-seg="privacy">
-                    <button type="button" class="seg-btn" role="radio" aria-checked="true" data-act="privacy" data-privacy="private">Private</button>
-                    <button type="button" class="seg-btn" role="radio" aria-checked="false" data-act="privacy" data-privacy="public">Public</button>
+                <div class="namebar" style="margin-bottom:4px">
+                  <div>
+                    <label class="mono label" for="player-name">Your name</label>
+                    <input class="field" id="player-name" type="text" maxlength="20" autocomplete="nickname" placeholder="What should other players call you?">
                   </div>
-                  <p class="note" id="privacy-note">Only people you share the code or link with can join.</p>
-                  <button class="btn primary block" type="button" data-act="create-room">Create a room</button>
+                  <span class="pill soft mono">No account needed</span>
                 </div>
-                <div class="online-opt">
-                  <label class="mono" for="room-code">2 · Join a room with a code</label>
-                  <div class="row">
-                    <input class="field" id="room-code" type="text" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE" style="text-transform:uppercase;letter-spacing:0.2em">
-                    <button class="btn small primary" type="button" data-act="join-room">Join room</button>
+                <details class="room-pick" name="roomopt">
+                  <summary style="list-style:none;cursor:pointer;display:block;min-height:54px;padding:15px 20px;border:2.5px solid var(--edge);border-radius:14px;box-shadow:0 4px 0 var(--drop);font-weight:700;font-size:1.05rem;text-align:center;margin-bottom:12px;background:var(--accent);color:var(--accent-ink)">Create a room</summary>
+                  <div style="display:grid;gap:12px;padding:2px 2px 14px">
+                    <span class="mono label" id="privacy-label">Who can join?</span>
+                    <div class="seg two" role="radiogroup" aria-labelledby="privacy-label" data-seg="privacy">
+                      <button type="button" class="seg-btn" role="radio" aria-checked="true" data-act="privacy" data-privacy="private">Private</button>
+                      <button type="button" class="seg-btn" role="radio" aria-checked="false" data-act="privacy" data-privacy="public">Public</button>
+                    </div>
+                    <p class="note" id="privacy-note">Only people you share the code or link with can join.</p>
+                    <button class="btn primary block" type="button" data-act="create-room">Create room</button>
                   </div>
-                </div>
-                <div class="online-opt">
-                  <span class="mono">3 · Join a random room</span>
-                  <p class="note">Jump into an open public room with other players. If none are waiting, a new public room opens for you.</p>
-                  <button class="btn block" type="button" data-act="find-match">Join a random room</button>
-                </div>
+                </details>
+                <details class="room-pick" name="roomopt">
+                  <summary style="list-style:none;cursor:pointer;display:block;min-height:54px;padding:15px 20px;border:2.5px solid var(--edge);border-radius:14px;background:var(--surface);box-shadow:0 4px 0 var(--drop);font-weight:700;font-size:1.05rem;text-align:center;margin-bottom:12px">Join a room</summary>
+                  <div style="display:grid;gap:12px;padding:2px 2px 14px">
+                    <label class="mono label" for="room-code">Join with a code</label>
+                    <div class="row">
+                      <input class="field" id="room-code" type="text" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE" style="text-transform:uppercase;letter-spacing:0.2em">
+                      <button class="btn small primary" type="button" data-act="join-room">Join</button>
+                    </div>
+                    <div style="text-align:center;color:var(--muted);font-weight:700;text-transform:uppercase;font-size:0.78rem;letter-spacing:0.1em">or</div>
+                    <p class="note">Jump into an open public room with other players. If none are waiting, a new public room opens for you.</p>
+                    <button class="btn block" type="button" data-act="find-match">Join a random room</button>
+                  </div>
+                </details>
               </div>
 
               <div class="mode" id="mode-offline">
@@ -1414,6 +1418,14 @@ button.bsub[aria-pressed="true"] { box-shadow: 0 0 0 3px #000000, 0 3px 0 rgba(0
                   </div>
                 </div>
                 <p class="note list-note"></p>
+                <div>
+                  <span class="mono label">Which day’s topic</span>
+                  <div class="row">
+                    <input class="field" id="offline-day" type="date" aria-label="Pick a past day’s topic" style="flex:1 1 150px">
+                    <button class="btn small" type="button" data-act="offline-today">Today</button>
+                  </div>
+                  <p class="note" id="offline-day-note"></p>
+                </div>
                 <button class="btn primary block" type="button" data-act="play-offline">Play offline</button>
               </div>
 
@@ -4115,11 +4127,24 @@ F("backup-qbs","Backup QBs","backup QB","Who makes the ultimate backup QB room?"
   }
 
   /* ---------- screens ---------- */
+  /* After the final pick, hold on the board for the same window a normal pick gets to announce itself
+     (FRESH_MS) before results take over, so the last pick plays out just like any other. Scoring still
+     runs from the main loop meanwhile, so this only delays the hand-off, never the judging. */
+  var HOLD = { gid: '', t: 0 };
+  function holdResults(ms) {
+    var g = S.game, gid = g ? gameId(g) : '';
+    if (!gid || HOLD.gid === gid) return;
+    HOLD.gid = gid; clearTimeout(HOLD.t);
+    HOLD.t = setTimeout(function () { render(); }, Math.max(0, ms) + 40);
+  }
   function screenFor() {
     var g = S.game;
     if (!g) return 'modes';
     if (g.status === 'lobby') return 'lobby';
-    return derive(g, now()).complete ? 'results' : 'draft';
+    if (!derive(g, now()).complete) return 'draft';
+    var last = g.picks.length ? (g.picks[g.picks.length - 1].at || 0) : 0, since = now() - last;
+    if (last && since < FRESH_MS) { holdResults(FRESH_MS - since); return 'draft'; }
+    return 'results';
   }
   function render() {
     var scr = screenFor();
@@ -4295,6 +4320,7 @@ F("backup-qbs","Backup QBs","backup QB","Who makes the ultimate backup QB room?"
       $('lobby-guest-settings').textContent = 'The host sets the room options. ' + psec + ' seconds per pick · draft options ' + (shown ? 'shown' : 'hidden') + '.';
     }
     var inRoom = !!g.players[S.me];
+    $('start-btn').hidden = !host;
     $('start-btn').disabled = !inRoom || ps.length < MIN_PLAYERS;
     var full = ps.length >= MAX_PLAYERS, nbot = ps.filter(function (p) { return p.bot; }).length;
     $('lobby-ai').hidden = !(canKick);
@@ -4313,7 +4339,7 @@ F("backup-qbs","Backup QBs","backup QB","Who makes the ultimate backup QB room?"
         $('lobby-day-note').textContent = g.past ? 'Playing the ' + fmtDay(g.dateKey, true) + ' topic. Pick another day above or go back to today — everyone stays in the room.' : 'Browse the calendar to see each day’s topic, then tap a day to replay it with everyone here — no one has to rejoin.';
       }
     }
-    $('start-note').textContent = ps.length < MIN_PLAYERS ? 'You need at least ' + MIN_PLAYERS + ' players to start.' : '';
+    $('start-note').textContent = !host ? 'Only the host can start the game — waiting for them to begin…' : ps.length < MIN_PLAYERS ? 'You need at least ' + MIN_PLAYERS + ' players to start.' : '';
   }
 
   /* ---------- draft ---------- */
@@ -4786,7 +4812,7 @@ F("backup-qbs","Backup QBs","backup QB","Who makes the ultimate backup QB room?"
     /* Moves on by itself after ms (the Next button fills up meanwhile); Next works at any moment. */
     function autoNext(ms) { var b = $('reveal-next'); if (!b) return; b.style.setProperty('--rv-auto', ms + 'ms'); b.classList.add('counting'); rvAfter(ms, function () { revealStep(step + 1); }); }
     var html, run = null;
-    var bar = '<div class="rv-bar">' + (step >= plan.last ? '<button class="rv-go" type="button" data-act="reveal-done" id="reveal-done">See full results</button>' + (g.players[S.me] && g.results ? '<button class="rv-skip" type="button" data-act="irr-start" id="rv-irr">Play Mr. Irrelevant »</button>' : '') :
+    var bar = '<div class="rv-bar">' + (step >= plan.last ? '<button class="rv-go" type="button" data-act="reveal-done" id="reveal-done">See full results</button>' + '<button class="rv-skip" type="button" data-act="home">Back to homepage</button>' + (g.players[S.me] && g.results ? '<button class="rv-skip" type="button" data-act="irr-start" id="rv-irr">Play Mr. Irrelevant »</button>' : '') :
       '<button class="rv-go" type="button" data-act="reveal-next" id="reveal-next"><span>' + (step === 0 ? 'Start now' : 'Next') + ' ›</span><i class="fill"></i></button><button class="rv-skip" type="button" data-act="reveal-skip">Skip to results »</button>') + '</div>';
     if (step === 0) {
       html = '<span class="mono">The results are in</span><h2 class="intro-topic">' + esc(t.name) + '</h2><p class="intro-q">' + n + ' players. Places are revealed from last to first, then the podium.</p><p class="rv-hint">It plays by itself. Tap Next any time to jump ahead.</p>' +
@@ -6189,7 +6215,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       setMsg((day < today ? 'Next round: the ' + fmtDay(day, true) + ' topic. ' : 'Back to today’s topic. ') + 'Everyone’s still here — tap Start.');
   }
   async function startDraft() {
-    var g = S.game; if (!g || g.mode !== 'shared') return;
+    var g = S.game; if (!g || g.mode !== 'shared' || g.hostId !== S.me) return;
     var ps = sortedPlayers(g).slice(0, MAX_PLAYERS);
     if (ps.length < MIN_PLAYERS) return;
     try {
@@ -7939,7 +7965,8 @@ If you want to offset all timestamps of a track such that the first one is zero,
     else if (act === 'irr-letter') irrJump(t.getAttribute('data-l'));
     else if (act === 'fast-share') { ev.preventDefault(); shareFast(); }
     else if (act === 'go-home') { ev.preventDefault(); leaveGame(false); }
-    else if (act === 'play-offline') playOffline(parseInt($('bot-count').value, 10));
+    else if (act === 'play-offline') playOffline(parseInt($('bot-count').value, 10), false, $('offline-day') ? $('offline-day').value : null);
+    else if (act === 'offline-today') { var od = $('offline-day'); if (od) od.value = ''; renderOfflineDay(); }
     else if (act === 'chat-quick') sendChat(t.getAttribute('data-text'));
     else if (act === 'level') { store('roster.level', t.getAttribute('data-level')); renderLevels(); }
     else if (act === 'dv-open') dvOpen();
@@ -8152,7 +8179,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
      On a normal website (no claude.ai capabilities) rooms run peer to peer through PeerJS.
      The room creator's browser hosts the room's data; everyone else connects to it directly.
      It mimics the small slice of the db interface the room code uses, so the game logic is shared. */
-  var BUILD_ID = '2026-11-06-02';
+  var BUILD_ID = '2026-12-14-01';
   var MQTT_ROOT = 'theroster/v2/';
   var MQTT_BROKERS = (window.__ROSTER_TEST__ && TEST.brokers) || ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
   var MQTT_SRCS = ['https://unpkg.com/mqtt@4.3.7/dist/mqtt.min.js', 'https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/mqtt/4.3.7/mqtt.min.js'];
@@ -8994,6 +9021,16 @@ If you want to offset all timestamps of a track such that the first one is zero,
     var inp = $('chat-in'), v = inp.value; inp.value = '';
     sendChat(v); inp.focus();
   });
+  function renderOfflineDay() {
+    var di = $('offline-day'); if (!di) return;
+    var today = dateKey(new Date());
+    di.min = ARCHIVE_START; di.max = today;
+    var note = $('offline-day-note');
+    var v = di.value;
+    if (v && v >= ARCHIVE_START && v < today) { if (note) note.textContent = 'Playing the ' + fmtDay(v, true) + ' topic: ' + TOPICS[dailySpec(v).topicId].name + '.'; }
+    else { di.value = ''; if (note) note.textContent = 'Leave blank for today’s topic (' + TOPICS[dailySpec(today).topicId].name + '), or pick a past day to play its topic.'; }
+  }
+  document.addEventListener('change', function (ev) { if (ev.target && ev.target.id === 'offline-day') renderOfflineDay(); });
   /* ---------- boot ---------- */
   async function boot() {
     var saved = store('roster.name'); if (saved) $('player-name').value = clean(saved);
@@ -9024,6 +9061,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     renderToday();
     renderLevels(); renderPrivacy(); renderListPref();
     render();
+    renderOfflineDay();
     setInterval(function () {
       tick(); fastTick(); recSample(); dvTick(); turnAlert(); renderMm();
       var g = S.game;
