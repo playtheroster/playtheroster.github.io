@@ -1,7 +1,7 @@
 {
  "version": 1,
  "from": "2026-10-15",
- "updatedAt": 1797219197256,
+ "updatedAt": 1797353757380,
  "days": {
   "2026-10-15": {
    "topicId": "fast-food",
@@ -481,6 +481,46 @@
     "Legacy",
     "Emmys",
     "Ratings"
+   ]
+  },
+  "2026-12-17": {
+   "topicId": "child-stars",
+   "subs": [
+    "Kid acting",
+    "Fame",
+    "Adult career",
+    "Longevity",
+    "Grounded"
+   ]
+  },
+  "2026-12-18": {
+   "topicId": "famous-dogs",
+   "subs": [
+    "Loyalty",
+    "Fame",
+    "Bravery",
+    "Intelligence",
+    "Cuteness"
+   ]
+  },
+  "2026-12-19": {
+   "topicId": "nfl-defense",
+   "subs": [
+    "Game-changing plays",
+    "Pass rushing",
+    "Football IQ",
+    "Coverage ability",
+    "Tackling"
+   ]
+  },
+  "2026-12-20": {
+   "topicId": "game-characters",
+   "subs": [
+    "Iconic moments",
+    "Personality",
+    "Abilities",
+    "Popularity",
+    "Design"
    ]
   }
  },
