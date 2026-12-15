@@ -86,7 +86,7 @@ select.field { padding-right: 8px; }
 .topic-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 20px; background: var(--ink); }
 .topic-head .mono { color: var(--bg); }
 .topic-body { padding: 22px 20px 20px; }
-.topic-title { font-size: clamp(2.4rem, 12vw, 6.6rem); overflow-wrap: anywhere; }
+.topic-title { font-size: clamp(2.4rem, 12vw, 6.6rem); overflow-wrap: normal; word-break: keep-all; hyphens: none; }
 .subs-label { margin-top: 20px; }
 .subs-hidden { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 14px; background: var(--tint); border-radius: 10px; }
 .bsub.locked { font-weight: 600; gap: 8px; align-items: center; }
@@ -95,7 +95,7 @@ select.field { padding-right: 8px; }
 .tagline { font-size: clamp(2.2rem, 5vw, 3.4rem); }
 .banner { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 16px 24px; align-items: center; padding: 18px; border-radius: 14px; background: var(--ink); color: var(--bg); }
 .banner .mono { color: var(--bg); opacity: 0.8; }
-.banner h2 { font-size: clamp(2.2rem, 10vw, 4.4rem); margin-top: 4px; overflow-wrap: anywhere; }
+.banner h2 { font-size: clamp(2.2rem, 10vw, 4.4rem); margin-top: 4px; overflow-wrap: normal; word-break: keep-all; hyphens: none; }
 .banner p { opacity: 0.85; margin-top: 6px; }
 .banner-subs { display: flex; flex-wrap: wrap; gap: 8px; }
 .bsub { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 12px; border-radius: 10px; background: var(--surface); color: var(--ink); font-weight: 700; min-width: 0; }
@@ -695,7 +695,7 @@ body { background-color: var(--bg); background-image: radial-gradient(var(--dot)
 .topic { border: 3px solid var(--edge); border-radius: 24px; box-shadow: 10px 10px 0 var(--pop); transform: rotate(-1deg); }
 .topic-head { background: linear-gradient(100deg, var(--grad-a), var(--grad-b)); }
 .topic-head .mono { color: var(--grad-ink); }
-.topic-title { font-size: clamp(2.6rem, 11vw, 5.6rem); overflow-wrap: break-word; color: var(--ink); }
+.topic-title { font-size: clamp(2.6rem, 11vw, 5.6rem); overflow-wrap: normal; word-break: keep-all; hyphens: none; color: var(--ink); }
 .cat { background: var(--tint); border-radius: 14px; border: 2px solid transparent; }
 .tagline { font-size: clamp(2.4rem, 5.4vw, 3.8rem); }
 .tomorrow { border-top: 3px dashed var(--line); }
@@ -765,7 +765,7 @@ body { background-color: var(--bg); background-image: radial-gradient(var(--dot)
 .intro::before { content: ""; position: fixed; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, transparent 0 79px, rgba(255,255,255,0.08) 79px 81px); }
 .intro-in { position: relative; width: 100%; max-width: 900px; display: grid; justify-items: center; gap: clamp(12px, 2.4vh, 22px); text-align: center; }
 .intro .mono { color: var(--hi); letter-spacing: 0.14em; }
-.intro-topic { margin: 0; font-family: var(--font-display); font-size: clamp(3rem, 13vw, 8.5rem); line-height: 0.88; text-transform: uppercase; text-wrap: balance; color: #ffffff; text-shadow: 5px 5px 0 #000000; overflow-wrap: anywhere; }
+.intro-topic { margin: 0; font-family: var(--font-display); font-size: clamp(3rem, 13vw, 8.5rem); line-height: 0.88; text-transform: uppercase; text-wrap: balance; color: #ffffff; text-shadow: 5px 5px 0 #000000; overflow-wrap: normal; word-break: keep-all; hyphens: none; }
 .intro-league, .cd-league { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 3px solid #000000; border-radius: 999px; background: #000000; color: #ffb612; font-weight: 800; font-size: clamp(0.95rem, 2.4vw, 1.15rem); box-shadow: 0 4px 0 #ca2430; text-align: center; }
 .cd-league { margin-top: 6px; font-size: 0.95rem; }
 .lobby-league { margin: 0; padding: 10px 14px; border: 2.5px solid #000000; border-radius: 14px; background: #000000; color: #ffffff; font-weight: 600; }
@@ -4117,6 +4117,49 @@ F("backup-qbs","Backup QBs","backup QB","Who makes the ultimate backup QB room?"
   }
   window.addEventListener('resize', fitCats);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCats);
+  /* Headline topic titles never split a word: keep words whole (CSS word-break) and shrink the
+     font just enough that the widest word fits its box. Covers every topic/subtopic now and ahead. */
+  var TITLE_SEL = '.topic-title, .banner h2, .intro-topic';
+  var _fitMeas = null;
+  function fitMeasurer() {
+    if (!_fitMeas) {
+      _fitMeas = document.createElement('span');
+      _fitMeas.setAttribute('aria-hidden', 'true');
+      _fitMeas.style.cssText = 'position:absolute;left:-9999px;top:-9999px;visibility:hidden;white-space:nowrap;pointer-events:none;margin:0;padding:0';
+      document.body.appendChild(_fitMeas);
+    }
+    return _fitMeas;
+  }
+  function fitTitle(el) {
+    if (!el || !el.getClientRects().length) return;            /* skip hidden */
+    if (el.__origFs === undefined) el.__origFs = el.style.fontSize || '';
+    el.style.fontSize = el.__origFs;                           /* back to the CSS/author size, then shrink if needed */
+    var cs = getComputedStyle(el);
+    var base = parseFloat(cs.fontSize);
+    var room = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (!base || !(room > 0)) return;
+    var text = (el.textContent || '').trim();
+    if (!text) return;
+    var m = fitMeasurer();
+    m.style.fontFamily = cs.fontFamily; m.style.fontWeight = cs.fontWeight; m.style.fontStyle = cs.fontStyle;
+    m.style.letterSpacing = cs.letterSpacing; m.style.textTransform = cs.textTransform; m.style.fontStretch = cs.fontStretch;
+    m.style.fontSize = base + 'px';
+    var words = text.split(/\s+/), maxw = 0, i;
+    for (i = 0; i < words.length; i++) { m.textContent = words[i]; if (m.offsetWidth > maxw) maxw = m.offsetWidth; }
+    if (maxw > room) el.style.fontSize = Math.max(10, base * (room / maxw)).toFixed(2) + 'px';
+  }
+  function fitTitles() { var els = document.querySelectorAll(TITLE_SEL), i; for (i = 0; i < els.length; i++) fitTitle(els[i]); }
+  if (typeof ResizeObserver === 'function') {
+    var _titleRO = new ResizeObserver(function (ents) { for (var i = 0; i < ents.length; i++) fitTitle(ents[i].target); });
+    var observeTitle = function (el) { if (el && !el.__titleObs) { el.__titleObs = 1; _titleRO.observe(el); fitTitle(el); } };
+    var observeTitlesIn = function (root) { if (!root || !root.querySelectorAll) return; var ls = root.querySelectorAll(TITLE_SEL), i; for (i = 0; i < ls.length; i++) observeTitle(ls[i]); };
+    new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) { var a = muts[i].addedNodes, j; for (j = 0; j < a.length; j++) { var n = a[j]; if (n.nodeType === 1) { if (n.matches && n.matches(TITLE_SEL)) observeTitle(n); observeTitlesIn(n); } } }
+    }).observe(document.body, { childList: true, subtree: true });
+    observeTitlesIn(document);
+  }
+  window.addEventListener('resize', fitTitles);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitles);
   function renderToday() {
     var t = TOPICS[TODAY.topicId];
     $('today-name').textContent = t.name;
@@ -4182,6 +4225,7 @@ F("backup-qbs","Backup QBs","backup QB","Who makes the ultimate backup QB room?"
     $('back-btn').hidden = !!S.game && !atResults;
     $('back-btn').innerHTML = atResults ? '&larr; Homepage' : '&larr; Back';
     renderBanner();
+    if (typeof fitTitles === 'function') fitTitles();
     recSample(); renderDv(scr); turnAlert();
     var fastOn = !!S.fast && !S.game;
     ['modes', 'lobby', 'draft', 'results'].forEach(function (s) { $('scr-' + s).hidden = fastOn || s !== scr; });
@@ -8198,7 +8242,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
      On a normal website (no claude.ai capabilities) rooms run peer to peer through PeerJS.
      The room creator's browser hosts the room's data; everyone else connects to it directly.
      It mimics the small slice of the db interface the room code uses, so the game logic is shared. */
-  var BUILD_ID = '2026-12-14-03';
+  var BUILD_ID = '2026-12-14-04';
   var MQTT_ROOT = 'theroster/v2/';
   var MQTT_BROKERS = (window.__ROSTER_TEST__ && TEST.brokers) || ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
   var MQTT_SRCS = ['https://unpkg.com/mqtt@4.3.7/dist/mqtt.min.js', 'https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/mqtt/4.3.7/mqtt.min.js'];
