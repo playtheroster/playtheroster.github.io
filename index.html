@@ -68,6 +68,8 @@ select.field { padding-right: 8px; }
 .label { display: block; margin-bottom: 8px; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; }
 .row > .field { flex: 1 1 160px; min-width: 0; }
+#offline-today-btn { flex: 0 0 auto; }
+#offline-today-btn.is-on { background: var(--accent); color: var(--accent-ink); }
 .note { color: var(--muted); font-size: 0.9rem; }
 .note.bad, .bad-text { color: var(--bad); }
 
@@ -1422,8 +1424,8 @@ button.bsub[aria-pressed="true"] { box-shadow: 0 0 0 3px #000000, 0 3px 0 rgba(0
                 <div>
                   <span class="mono label">Which day’s topic</span>
                   <div class="row">
+                    <button class="btn small" type="button" id="offline-today-btn" data-act="offline-today" aria-pressed="true">Today’s topic</button>
                     <input class="field" id="offline-day" type="date" aria-label="Pick a past day’s topic" style="flex:1 1 150px">
-                    <button class="btn small" type="button" data-act="offline-today">Today</button>
                   </div>
                   <p class="note" id="offline-day-note"></p>
                 </div>
@@ -8286,7 +8288,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
      On a normal website (no claude.ai capabilities) rooms run peer to peer through PeerJS.
      The room creator's browser hosts the room's data; everyone else connects to it directly.
      It mimics the small slice of the db interface the room code uses, so the game logic is shared. */
-  var BUILD_ID = '2026-12-15-03';
+  var BUILD_ID = '2026-12-15-04';
   var MQTT_ROOT = 'theroster/v2/';
   var MQTT_BROKERS = (window.__ROSTER_TEST__ && TEST.brokers) || ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
   var MQTT_SRCS = ['https://unpkg.com/mqtt@4.3.7/dist/mqtt.min.js', 'https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/mqtt/4.3.7/mqtt.min.js'];
@@ -9132,10 +9134,11 @@ If you want to offset all timestamps of a track such that the first one is zero,
     var di = $('offline-day'); if (!di) return;
     var today = dateKey(new Date());
     di.min = ARCHIVE_START; di.max = today;
-    var note = $('offline-day-note');
-    var v = di.value;
-    if (v && v >= ARCHIVE_START && v < today) { if (note) note.textContent = 'Playing the ' + fmtDay(v, true) + ' topic: ' + TOPICS[dailySpec(v).topicId].name + '.'; }
-    else { di.value = ''; if (note) note.textContent = 'Leave blank for today’s topic (' + TOPICS[dailySpec(today).topicId].name + '), or pick a past day to play its topic.'; }
+    var note = $('offline-day-note'), btn = $('offline-today-btn');
+    var v = di.value, past = !!(v && v >= ARCHIVE_START && v < today);
+    if (past) { if (note) note.textContent = 'Playing the ' + fmtDay(v, true) + ' topic: ' + TOPICS[dailySpec(v).topicId].name + '.'; }
+    else { di.value = ''; if (note) note.textContent = 'Today’s topic: ' + TOPICS[dailySpec(today).topicId].name + '. Pick a past day on the right to play an earlier one.'; }
+    if (btn) { btn.setAttribute('aria-pressed', String(!past)); btn.classList.toggle('is-on', !past); }
   }
   document.addEventListener('change', function (ev) { if (ev.target && ev.target.id === 'offline-day') renderOfflineDay(); });
   /* ---------- boot ---------- */
