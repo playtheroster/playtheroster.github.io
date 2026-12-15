@@ -236,6 +236,8 @@ html.has-ticker .turn-bubble { bottom: calc(46px + env(safe-area-inset-bottom, 0
 .slam-front .sc-nm { font-family: var(--font-display); font-size: 1.9rem; line-height: 0.98; padding: 16px 14px 6px; text-transform: uppercase; overflow-wrap: anywhere; flex: 1 1 auto; min-height: 0; overflow: hidden; }
 .slam-front .sc-sub { padding: 0 14px 10px; font-weight: 800; font-size: 0.75rem; letter-spacing: 0.1em; color: #555555; text-transform: uppercase; }
 .slam-front .sc-foot { background: #000000; color: #ffb612; font-weight: 800; font-size: 0.68rem; letter-spacing: 0.14em; padding: 8px 14px; flex: 0 0 auto; }
+.slam-up { position: fixed; left: 50%; top: 42%; margin-top: 162px; transform: translateX(-50%); z-index: 76; padding: 9px 18px; border-radius: 999px; background: #000000; color: #ffffff; font-family: var(--font-body); font-weight: 800; font-size: 0.98rem; letter-spacing: 0.01em; white-space: nowrap; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.22); pointer-events: none; }
+.slam-up.now { background: #ffb612; color: #000000; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.32); }
 .slam-back { background: #ca2430; transform: rotateY(180deg); display: grid; place-items: center; background-image: repeating-linear-gradient(45deg, rgba(0,0,0,.13) 0 10px, transparent 10px 20px); }
 .slam-back span { font-family: var(--font-display); color: #ffffff; font-size: 2.2rem; line-height: 1; text-align: center; }
 .slam-back b { color: #ffb612; font-weight: 400; }
@@ -4452,6 +4454,15 @@ F("backup-qbs","Backup QBs","backup QB","Who makes the ultimate backup QB room?"
     var tds = [].slice.call(tb.querySelectorAll('td'));
     return tds.filter(function (td) { return td.querySelector('strong') && td.querySelector('strong').textContent === p.name; })[0] || null;
   }
+  /* Picks until the viewer is on the clock again, counted from just after pick afterN.
+     0 = you're up next (the player ahead of you just picked); null = not drafting / no picks left. */
+  function upInPicks(g, afterN) {
+    var order = g.order || [], n = order.length;
+    if (n < 2 || order.indexOf(S.me) < 0) return null;
+    var total = n * g.subs.length;
+    for (var j = afterN + 1; j < total; j++) if (order[snakeIndex(j, n)] === S.me) return j - (afterN + 1);
+    return null;
+  }
   function slamPick(g, p) {
     slamClear();
     if (screenFor() !== 'draft' || S.view !== 'play' || S.fast) return;
@@ -4459,6 +4470,20 @@ F("backup-qbs","Backup QBs","backup QB","Who makes the ultimate backup QB room?"
     $('slam-say').textContent = (mine ? 'You drafted ' : playerName(g, p.pid) + ' drafted ') + p.name + ' for ' + p.sub + '.';
     var reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     var card = $('slam-card'), dim = $('slam-dim'), LAND = 1250;
+    var upN = upInPicks(g, p.n);
+    if (upN != null) {
+      var upBadge = document.createElement('div');
+      upBadge.className = 'slam-up' + (upN === 0 ? ' now' : '');
+      upBadge.textContent = upN === 0 ? '⏰ You’re on the clock' : 'You’re up in ' + upN + ' pick' + (upN === 1 ? '' : 's');
+      document.body.appendChild(upBadge); SLAM.extras.push(upBadge);
+      if (!reduce && upBadge.animate) SLAM.anims.push(upBadge.animate([
+        { opacity: 0, transform: 'translateX(-50%) translateY(10px) scale(.92)' },
+        { opacity: 1, transform: 'translateX(-50%) translateY(0) scale(1)', offset: 0.22 },
+        { opacity: 1, transform: 'translateX(-50%) translateY(0) scale(1)', offset: 0.82 },
+        { opacity: 0, transform: 'translateX(-50%) translateY(0) scale(1)' }
+      ], { duration: LAND, fill: 'forwards', easing: 'ease-out' }));
+      SLAM.timers.push(setTimeout(function () { if (upBadge.parentNode) upBadge.parentNode.removeChild(upBadge); }, LAND + 90));
+    }
     if (!reduce && card.animate) {
       $('slam-front').innerHTML = '<div class="sc-band"><span class="sc-no"><span class="sc-pk">Picked</span>' + pickTag + '</span><span class="sc-who">' + (mine ? 'You' : esc(playerName(g, p.pid))) + '</span></div>' +
         '<div class="sc-nm">' + esc(p.name) + '</div><div class="sc-sub">' + esc(p.sub) + '</div><div class="sc-foot">' + (p.auto ? '⏱ AUTO-PICK' : 'THE ROSTER · DRAFTED') + '</div>';
@@ -8261,7 +8286,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
      On a normal website (no claude.ai capabilities) rooms run peer to peer through PeerJS.
      The room creator's browser hosts the room's data; everyone else connects to it directly.
      It mimics the small slice of the db interface the room code uses, so the game logic is shared. */
-  var BUILD_ID = '2026-12-15-02';
+  var BUILD_ID = '2026-12-15-03';
   var MQTT_ROOT = 'theroster/v2/';
   var MQTT_BROKERS = (window.__ROSTER_TEST__ && TEST.brokers) || ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
   var MQTT_SRCS = ['https://unpkg.com/mqtt@4.3.7/dist/mqtt.min.js', 'https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/mqtt/4.3.7/mqtt.min.js'];
