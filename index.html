@@ -1016,12 +1016,12 @@ button.bsub[aria-pressed="true"] { box-shadow: 0 0 0 3px #000000, 0 3px 0 rgba(0
 .card .steps strong { font-size: 1.05rem; }
 .card .steps span:not(.n) { display: block; }
 .card.wide h3 { color: var(--ink); }
-.ways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.way { display: grid; gap: 6px; align-content: start; padding: 14px; border: 2.5px solid var(--edge); border-radius: 16px; background: var(--surface); min-width: 0; }
-.way h4 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.45rem; line-height: 1.05; text-transform: uppercase; color: var(--pop); }
-.way p { margin: 0; font-size: 0.95rem; }
-@media (max-width: 920px) { .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .ways { grid-template-columns: minmax(0, 1fr); } }
+.ways { display: grid; gap: 0; }
+.way { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 4px 20px; align-items: baseline; padding: 14px 2px; border-top: 2px solid var(--line, var(--edge)); min-width: 0; }
+.way:first-child { border-top: 0; padding-top: 2px; }
+.way h4 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; line-height: 1.05; text-transform: uppercase; color: var(--pop); }
+.way p { margin: 0; font-size: 0.98rem; color: var(--muted); }
+@media (max-width: 560px) { .way { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 /* organizer: connect to GitHub */
 .org-connect { display: grid; gap: 10px; padding: 16px; border: 2.5px solid var(--edge); border-radius: 18px; background: var(--surface); }
 .org-connect.off { border-color: var(--pop); box-shadow: inset 6px 0 0 var(--pop); }
@@ -1140,15 +1140,19 @@ button.bsub[aria-pressed="true"] { box-shadow: 0 0 0 3px #000000, 0 3px 0 rgba(0
 .cal-blank { min-height: 64px; }
 @media (max-width: 560px) { .cal-head strong { font-size: 1.25rem; white-space: nowrap; } .cal-day { min-height: 44px; padding: 5px; text-align: center; justify-items: center; } .cal-day .t { display: none; } .cal-blank { min-height: 44px; } .cal-grid { gap: 4px; } }
 .past-day { display: grid; gap: 12px; padding: 16px; border: 2.5px solid var(--edge); border-radius: 18px; background: var(--surface); }
-.past-topic { font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 7vw, 3rem); line-height: 0.95; text-transform: uppercase; overflow-wrap: anywhere; }
+.past-topic { font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 7vw, 3rem); line-height: 0.95; text-transform: uppercase; overflow-wrap: normal; word-break: keep-all; hyphens: none; }
 .past-subs { display: flex; flex-wrap: wrap; gap: 6px; }
 .past-subs span { padding: 5px 10px; border: 2px solid var(--edge); border-radius: 10px; font-weight: 700; font-size: 0.9rem; }
 .past-mine { margin: 0; font-weight: 700; }
 .past-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (min-width: 1400px) { .past-acts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .past-acts { grid-template-columns: minmax(0, 1fr); } }
-.past-act { display: grid; gap: 8px; align-content: start; padding: 12px; border-radius: 14px; background: var(--tint); }
-.past-act p { margin: 0; }
+.past-act { display: grid; gap: 10px; align-content: start; padding: 14px; border-radius: 14px; background: var(--tint); }
+.past-act p { margin: 0; font-size: 0.95rem; color: var(--muted); }
+.past-act > .btn { margin-top: auto; }
+.past-ai-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.past-ai-row .field { flex: 1 1 7rem; min-width: 0; min-height: 42px; }
+.past-ai-row .seg { flex: 2 1 11rem; }
 .lg-owner { display: grid; gap: 10px; padding: 14px; border: 2.5px solid var(--edge); border-radius: 16px; }
 /* ---------- Hover colors: every clickable thing turns black under a mouse (not on touch screens, so taps don't stick).
    White things go black with gold text; things that are already black stay black and their text turns white. ---------- */
@@ -1863,13 +1867,13 @@ button.bsub[aria-pressed="true"] { box-shadow: 0 0 0 3px #000000, 0 3px 0 rgba(0
         <div class="card wide">
           <h3>Ways to play</h3>
           <div class="ways">
-            <div class="way"><h4>Online room</h4><p>Create a room and send friends the 5-letter code or link. 2 to 8 players. The host starts the draft when everyone’s in. Or tap <strong>Join a random room</strong> to play people you don’t know.</p></div>
-            <div class="way"><h4>Offline vs AI</h4><p>Draft today’s topic on your own device against 1 to 7 AI players. Pick Easy, Medium or Hard.</p></div>
-            <div class="way"><h4>Past Days 📅</h4><p>Missed a day? Open the calendar to play any earlier day’s topic against AI or with friends, or try that day’s Fast Money. Just for fun: past days don’t count toward stats or leagues.</p></div>
-            <div class="way"><h4>Mr. Irrelevant</h4><p>Unlocks once you’ve played today’s topic. Now try to score as low as possible: the least valuable answer for each subtopic, no timer. Under 20.0 wins.</p></div>
-            <div class="way"><h4>Fast Money ⚡</h4><p>A solo bonus round, once a day. You get 60 seconds to name one answer for each of 5 subtopics. Score 40 or more to beat it. A skip scores 0.</p></div>
+            <div class="way"><h4>Online room</h4><p>Make a room and share the code or link — 2 to 8 players. The host starts the draft, or join a random room to play strangers.</p></div>
+            <div class="way"><h4>Offline vs AI</h4><p>Draft today’s topic solo against 1 to 7 bots, at Easy, Medium or Hard.</p></div>
+            <div class="way"><h4>Past Days 📅</h4><p>Replay any earlier day’s topic from the calendar. Just for fun — no stats or leagues.</p></div>
+            <div class="way"><h4>Mr. Irrelevant</h4><p>Flip the goal: pick the <em>least</em> valuable answers, no timer. Under 20.0 wins. Unlocks after today’s game.</p></div>
+            <div class="way"><h4>Fast Money ⚡</h4><p>A 60-second solo round, once a day. Name one answer per subtopic and beat 40.</p></div>
           </div>
-          <p class="note">Want it harder? Before a game, answer <strong>No</strong> to “Show draft options?” to hide the answer list, so you have to type answers from memory.</p>
+          <p class="note">Want it harder? Answer <strong>No</strong> to “Show draft options?” before a game to hide the list and type answers from memory.</p>
         </div>
       </div>
     </div>
@@ -4119,7 +4123,7 @@ F("backup-qbs","Backup QBs","backup QB","Who makes the ultimate backup QB room?"
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCats);
   /* Headline topic titles never split a word: keep words whole (CSS word-break) and shrink the
      font just enough that the widest word fits its box. Covers every topic/subtopic now and ahead. */
-  var TITLE_SEL = '.topic-title, .banner h2, .intro-topic';
+  var TITLE_SEL = '.topic-title, .banner h2, .intro-topic, .past-topic';
   var _fitMeas = null;
   function fitMeasurer() {
     if (!_fitMeas) {
@@ -7073,13 +7077,14 @@ If you want to offset all timestamps of a track such that the first one is zero,
       detail += '<p>That’s today’s game. It counts for leagues and the daily leaderboard of your friends.</p><div class="lg-actions"><button class="btn primary" type="button" data-act="goto-mode" data-mode="offline">Offline vs AI</button><button class="btn" type="button" data-act="goto-mode" data-mode="room">Play Online</button><button class="btn" type="button" data-act="goto-mode" data-mode="fast">Today’s Fast Money ⚡</button></div></div>';
     } else {
       detail += '<div class="past-acts">' +
-        '<div class="past-act"><strong>Against AI</strong><label class="mono label" for="past-bots">AI opponents</label><select class="field" id="past-bots">' + [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<option value="' + n + '"' + (String(n) === String(bots) ? ' selected' : '') + '>' + n + ' opponent' + (n === 1 ? '' : 's') + '</option>'; }).join('') + '</select>' +
-          '<div class="seg" role="radiogroup" aria-label="AI difficulty" data-seg="level-past">' + ['easy', 'medium', 'hard'].map(function (x) { return '<button type="button" class="seg-btn" role="radio" aria-checked="' + (x === lv) + '" data-act="level" data-level="' + x + '">' + x.charAt(0).toUpperCase() + x.slice(1) + '</button>'; }).join('') + '</div>' +
+        '<div class="past-act"><strong>Against AI</strong><p>Draft this day against bots, any time.</p>' +
+          '<div class="past-ai-row"><select class="field" id="past-bots" aria-label="AI opponents">' + [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<option value="' + n + '"' + (String(n) === String(bots) ? ' selected' : '') + '>' + n + ' bot' + (n === 1 ? '' : 's') + '</option>'; }).join('') + '</select>' +
+          '<div class="seg" role="radiogroup" aria-label="AI difficulty" data-seg="level-past">' + ['easy', 'medium', 'hard'].map(function (x) { return '<button type="button" class="seg-btn" role="radio" aria-checked="' + (x === lv) + '" data-act="level" data-level="' + x + '">' + x.charAt(0).toUpperCase() + x.slice(1) + '</button>'; }).join('') + '</div></div>' +
           '<button class="btn primary block" type="button" data-act="past-ai">Play vs AI</button></div>' +
-        '<div class="past-act"><strong>With friends</strong><p>Create a private room for this day and share the code. Uses the name above.</p><button class="btn block" type="button" data-act="past-room">Create a room for this day</button></div>' +
-        '<div class="past-act"><strong>Fast Money ⚡</strong><p>That day’s 60-second challenge. One try per day.</p><button class="btn block" type="button" data-act="past-fast">' + (pl2.fast != null ? 'See your result' : 'Play that day’s Fast Money') + '</button></div>' +
-        (function () { var fi = loadIrr('past:' + sel); return '<div class="past-act"><strong>Mr. Irrelevant 🚧</strong><p>Pick the least valuable answer for each subtopic. Stay under ' + fmt1(IRR_TARGET) + ' to win. No timer.</p><button class="btn block" type="button" data-act="past-irr">' + (fi && fi.done ? 'See your result' : fi ? 'Keep playing' : 'Play that day’s Mr. Irrelevant') + '</button></div>'; })() +
-        '</div><p class="note">Just for fun: past days don’t count toward your stats or leagues.</p></div>';
+        '<div class="past-act"><strong>With friends</strong><p>Make a private room for this day and share the code.</p><button class="btn block" type="button" data-act="past-room">Create a room</button></div>' +
+        '<div class="past-act"><strong>Fast Money ⚡</strong><p>That day’s 60-second challenge. One try.</p><button class="btn block" type="button" data-act="past-fast">' + (pl2.fast != null ? 'See your result' : 'Play Fast Money') + '</button></div>' +
+        (function () { var fi = loadIrr('past:' + sel); return '<div class="past-act"><strong>Mr. Irrelevant 🚧</strong><p>Pick the <em>least</em> valuable answers. Under ' + fmt1(IRR_TARGET) + ' wins.</p><button class="btn block" type="button" data-act="past-irr">' + (fi && fi.done ? 'See your result' : fi ? 'Keep playing' : 'Play Mr. Irrelevant') + '</button></div>'; })() +
+        '</div><p class="note">Just for fun — past days don’t count toward your stats or leagues.</p></div>';
     }
     body.innerHTML = cal + detail;
   }
@@ -8242,7 +8247,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
      On a normal website (no claude.ai capabilities) rooms run peer to peer through PeerJS.
      The room creator's browser hosts the room's data; everyone else connects to it directly.
      It mimics the small slice of the db interface the room code uses, so the game logic is shared. */
-  var BUILD_ID = '2026-12-14-04';
+  var BUILD_ID = '2026-12-15-01';
   var MQTT_ROOT = 'theroster/v2/';
   var MQTT_BROKERS = (window.__ROSTER_TEST__ && TEST.brokers) || ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
   var MQTT_SRCS = ['https://unpkg.com/mqtt@4.3.7/dist/mqtt.min.js', 'https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/mqtt/4.3.7/mqtt.min.js'];
