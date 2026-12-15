@@ -663,6 +663,11 @@ span.chip.mini { cursor: default; }
 .t10 li .sc.tier { padding: 1px 6px; }
 .t10 .outside > span { display: block; }
 .t10 .outside .pdot { vertical-align: 0; }
+.t10 li.x { display: none; }
+.t10.expanded li.x { display: grid; }
+.t10.expanded .outside { display: none; }
+.t10-more { margin-top: 2px; padding: 7px 6px; border: 0; border-top: 2px solid var(--line); background: transparent; color: var(--pop); font-family: var(--font-body); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.02em; cursor: pointer; width: 100%; border-radius: 0 0 9px 9px; }
+.t10-more:hover { background: var(--tint); }
 .t10 .outside .sc.tier { display: inline-block; padding: 0 5px; margin-left: 2px; }
 .t10 .outside { border-top: 1px dashed var(--line); padding-top: 8px; font-size: 0.84rem; color: var(--muted); display: grid; gap: 2px; }
 @media (max-width: 640px) { .org-day { grid-template-columns: minmax(0, 1fr); gap: 10px; } .org-save .note { display: none; } .org-save { padding: 10px; flex-wrap: nowrap; } .org-save .btn { flex: 1 1 0; padding: 0 10px; } .org-glance-table { min-width: 0; font-size: 0.85rem; } .org-glance-table th, .org-glance-table td { padding: 7px 8px; } .org-glance-table .mono { display: none; } }
@@ -7332,20 +7337,23 @@ If you want to offset all timestamps of a track such that the first one is zero,
   }
   function top10Cards(g, subsList) {
     var t = TOPICS[g.topicId], scores = g.results ? g.results.scores : null, byKey = {};
+    var gid = gameId(g);
+    if (S.ui.t10OpenFor !== gid) { S.ui.t10OpenFor = gid; S.ui.t10Open = {}; }
     g.picks.forEach(function (p) { byKey[p.key] = p; });
     return subsList.map(function (sub) {
-      var list = t.ranks[sub] || [], top = list.slice(0, 10);
-      var items = top.map(function (k, i) {
+      var list = t.ranks[sub] || [], total = list.length, top = list.slice(0, 10), open = !!(S.ui.t10Open && S.ui.t10Open[sub]);
+      var items = list.map(function (k, i) {
         var e = t.byKey[k], p = byKey[k], here = !!(p && p.sub === sub), sc = here && scores ? scores['p' + p.n] : null;
         var who = p ? pdot(g, p.pid) + esc('Drafted by ' + playerName(g, p.pid) + (here ? '' : ' for ' + p.sub)) : 'Not drafted';
-        return '<li class="' + (p ? 'taken pc' + pci(g, p.pid) : 'open') + (here ? ' here' : '') + '"><span class="r">#' + (i + 1) + '</span><span class="nm">' + esc(e.name) + '<span class="who">' + who + '</span></span>' + (sc ? scoreBadge(sc.score) : '<span class="sc"></span>') + '</li>';
+        return '<li class="' + (p ? 'taken pc' + pci(g, p.pid) : 'open') + (here ? ' here' : '') + (i >= 10 ? ' x' : '') + '"><span class="r">#' + (i + 1) + '</span><span class="nm">' + esc(e.name) + '<span class="who">' + who + '</span></span>' + (sc ? scoreBadge(sc.score) : '<span class="sc"></span>') + '</li>';
       }).join('');
       var outside = g.picks.filter(function (p) { return p.sub === sub && top.indexOf(p.key) < 0; }).map(function (p) {
         var r = list.indexOf(p.key);
         var sc = scores ? scores['p' + p.n] : null;
         return '<span>' + pdot(g, p.pid) + pnameHtml(g, p.pid) + ': ' + esc(p.name) + ' (' + (r >= 0 ? '#' + (r + 1) + ' on the list' : 'not ranked') + ')' + (sc ? ' ' + scoreBadge(sc.score) : '') + '</span>';
       }).join('');
-      return '<div class="t10"><h4>' + esc(sub) + '</h4><ol>' + items + '</ol>' + (outside ? '<div class="outside"><span class="mono">Drafted outside the top 10</span>' + outside + '</div>' : '') + '</div>';
+      var more = total > 10 ? '<button class="t10-more" type="button" data-act="t10-expand" data-sub="' + esc(sub) + '" data-total="' + total + '" aria-expanded="' + open + '">' + (open ? 'Show top 10 \u25b4' : 'Show all ' + total + ' \u25be') + '</button>' : '';
+      return '<div class="t10' + (open ? ' expanded' : '') + '"><h4>' + esc(sub) + '</h4><ol>' + items + '</ol>' + (outside ? '<div class="outside"><span class="mono">Drafted outside the top 10</span>' + outside + '</div>' : '') + more + '</div>';
     }).join('');
   }
 
@@ -8103,6 +8111,12 @@ If you want to offset all timestamps of a track such that the first one is zero,
       if (S.ui.t10Sub) { var fb = $('t10-focus'); if (fb.getBoundingClientRect().top < 0 || fb.getBoundingClientRect().top > window.innerHeight * 0.6) fb.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
       else if (act === 't10-close') { var bn = $('topic-banner'); if (bn) bn.scrollIntoView({ block: 'nearest' }); }
     }
+    else if (act === 't10-expand') {
+      var xsub = t.getAttribute('data-sub'); S.ui.t10Open = S.ui.t10Open || {};
+      var xopen = !S.ui.t10Open[xsub]; S.ui.t10Open[xsub] = xopen;
+      var card = t.closest('.t10');
+      if (card) { card.classList.toggle('expanded', xopen); t.setAttribute('aria-expanded', xopen); t.textContent = xopen ? 'Show top 10 \u25b4' : 'Show all ' + t.getAttribute('data-total') + ' \u25be'; }
+    }
     else if (act === 'score') runScoring();
     else if (act === 'quick') { var qg = S.game; if (qg) applyResults(qg, gameId(qg), builtinResults(qg), ''); }
     else if (act === 'save') saveResult();
@@ -8247,7 +8261,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
      On a normal website (no claude.ai capabilities) rooms run peer to peer through PeerJS.
      The room creator's browser hosts the room's data; everyone else connects to it directly.
      It mimics the small slice of the db interface the room code uses, so the game logic is shared. */
-  var BUILD_ID = '2026-12-15-01';
+  var BUILD_ID = '2026-12-15-02';
   var MQTT_ROOT = 'theroster/v2/';
   var MQTT_BROKERS = (window.__ROSTER_TEST__ && TEST.brokers) || ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
   var MQTT_SRCS = ['https://unpkg.com/mqtt@4.3.7/dist/mqtt.min.js', 'https://cdn.jsdelivr.net/npm/mqtt@4.3.7/dist/mqtt.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/mqtt/4.3.7/mqtt.min.js'];
