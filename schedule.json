@@ -1,7 +1,7 @@
 {
  "version": 1,
  "from": "2026-10-15",
- "updatedAt": 1797353757380,
+ "updatedAt": 1797885135625,
  "days": {
   "2026-10-15": {
    "topicId": "fast-food",
@@ -521,6 +521,16 @@
     "Abilities",
     "Popularity",
     "Design"
+   ]
+  },
+  "2026-12-21": {
+   "topicId": "restaurant-chains",
+   "subs": [
+    "Menu variety",
+    "Atmosphere",
+    "Biggest",
+    "Food",
+    "Value"
    ]
   }
  },
